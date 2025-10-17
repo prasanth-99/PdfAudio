@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF to Audio Converter</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .upload-area {
+            border: 2px dashed #007bff;
+            border-radius: 10px;
+            padding: 50px;
+            text-align: center;
+            background-color: #f8f9fa;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .upload-area:hover {
+            border-color: #0056b3;
+            background-color: #e3f2fd;
+        }
+        
+        .upload-area.dragover {
+            border-color: #28a745;
+            background-color: #d4edda;
+        }
+        
+        .file-info {
+            background: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        
+        .progress-container {
+            display: none;
+            margin-top: 20px;
+        }
+        
+        .result-container {
+            display: none;
+            margin-top: 30px;
+        }
+        
+        .audio-player {
+            width: 100%;
+            margin-top: 15px;
+        }
+        
+        .text-preview {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+        
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        
+        .step {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            position: relative;
+        }
+        
+        .step::after {
+            content: '';
+            position: absolute;
+            top: 25px;
+            right: -50%;
+            width: 100%;
+            height: 2px;
+            background: #dee2e6;
+        }
+        
+        .step:last-child::after {
+            display: none;
+        }
+        
+        .step.active {
+            color: #007bff;
+        }
+        
+        .step.active::after {
+            background: #007bff;
+        }
+        
+        .step.completed {
+            color: #28a745;
+        }
+        
+        .step.completed::after {
+            background: #28a745;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 40px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            height: 100%;
+            text-align: center;
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .hero-section {
+            padding-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <span class="navbar-brand mb-0 h1">
+                <i class="fas fa-file-pdf me-2"></i>PDF to Audio Converter
+            </span>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/logout">
+                    <i class="fas fa-sign-out-alt me-1"></i>Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="display-4 fw-bold mb-4">
+                        <i class="fas fa-file-pdf"></i> PDF to Audio Converter
+                    </h1>
+                    <p class="lead mb-4">
+                        Transform your PDF documents into high-quality audio files using advanced AI text-to-speech technology. 
+                        Perfect for accessibility, multitasking, or learning on the go.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Features Section -->
+        <div class="row mb-5">
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <i class="fas fa-magic feature-icon"></i>
+                    <h4>Smart Text Extraction</h4>
+                    <p>Advanced PDF parsing extracts text from documents, tables, and images using OCR technology.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <i class="fas fa-volume-up feature-icon"></i>
+                    <h4>High-Quality Audio</h4>
+                    <p>Convert text to natural-sounding speech using Coqui TTS with professional voice models.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <i class="fas fa-language feature-icon"></i>
+                    <h4>Multi-Language Support</h4>
+                    <p>Supports multiple languages and character sets including English, Chinese, Arabic, Japanese, and Korean.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step Indicator -->
+        <div class="step-indicator">
+            <div class="step active" id="step-upload">
+                <i class="fas fa-upload fa-2x"></i>
+                <div class="mt-2">Upload PDF</div>
+            </div>
+            <div class="step" id="step-process">
+                <i class="fas fa-cogs fa-2x"></i>
+                <div class="mt-2">Extract Text</div>
+            </div>
+            <div class="step" id="step-convert">
+                <i class="fas fa-microphone fa-2x"></i>
+                <div class="mt-2">Generate Audio</div>
+            </div>
+            <div class="step" id="step-complete">
+                <i class="fas fa-check-circle fa-2x"></i>
+                <div class="mt-2">Complete</div>
+            </div>
+        </div>
+
+        <!-- Upload Section -->
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card shadow">
+                    <div class="card-body p-4">
+                        <h3 class="card-title text-center mb-4">
+                            <i class="fas fa-cloud-upload-alt text-primary"></i>
+                            Upload Your PDF Document
+                        </h3>
+                        
+                        <!-- Upload Area -->
+                        <div class="upload-area" id="uploadArea">
+                            <i class="fas fa-file-pdf fa-3x text-muted mb-3"></i>
+                            <h5>Drop your PDF file here or click to browse</h5>
+                            <p class="text-muted">Supports PDF files up to 50MB</p>
+                            <input type="file" id="fileInput" accept=".pdf" style="display: none;">
+                        </div>
+                        
+                        <!-- File Info -->
+                        <div class="file-info" id="fileInfo" style="display: none;">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fas fa-file-pdf text-danger"></i>
+                                    <span id="fileName" class="ms-2 fw-bold"></span>
+                                    <small class="text-muted ms-2" id="fileSize"></small>
+                                </div>
+                                <button class="btn btn-sm btn-outline-danger" id="removeFile">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Convert Button -->
+                        <div class="text-center mt-4">
+                            <button class="btn btn-primary btn-lg px-5" id="convertBtn" disabled>
+                                <i class="fas fa-play me-2"></i>
+                                Convert to Audio
+                            </button>
+                        </div>
+                        
+                        <!-- Progress -->
+                        <div class="progress-container" id="progressContainer">
+                            <div class="alert alert-info">
+                                <div class="d-flex align-items-center">
+                                    <div class="loading-spinner me-3"></div>
+                                    <div>
+                                        <strong>Processing your PDF...</strong>
+                                        <div id="progressMessage">Uploading and extracting text...</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                                     id="progressBar" role="progressbar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Results -->
+                        <div class="result-container" id="resultContainer">
+                            <div class="alert alert-success">
+                                <h5><i class="fas fa-check-circle me-2"></i>Conversion Complete!</h5>
+                                <p class="mb-0">Your PDF has been successfully converted to audio.</p>
+                            </div>
+                            
+                            <!-- Audio Player -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h6 class="mb-0"><i class="fas fa-headphones me-2"></i>Generated Audio</h6>
+                                </div>
+                                <div class="card-body">
+                                    <audio class="audio-player" id="audioPlayer" controls>
+                                        Your browser does not support the audio element.
+                                    </audio>
+                                    <div class="mt-3">
+                                        <button class="btn btn-outline-primary btn-sm" id="downloadBtn">
+                                            <i class="fas fa-download me-2"></i>Download Audio
+                                        </button>
+                                        <small class="text-muted ms-3" id="audioInfo"></small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Text Preview -->
+                            <div class="card mt-3">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h6 class="mb-0"><i class="fas fa-eye me-2"></i>Extracted Text Preview</h6>
+                                    <button class="btn btn-sm btn-outline-secondary" id="togglePreview">
+                                        <i class="fas fa-expand me-1"></i>Show Full Text
+                                    </button>
+                                </div>
+                                <div class="card-body">
+                                    <div class="text-preview" id="textPreview"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Convert Another -->
+                        <div class="text-center mt-4" id="convertAnother" style="display: none;">
+                            <button class="btn btn-outline-primary" id="resetBtn">
+                                <i class="fas fa-redo me-2"></i>Convert Another PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="text-center mt-5 py-4 border-top">
+            <p class="text-muted">
+                &copy; 2024 PDF to Audio Converter. Powered by Coqui TTS and advanced document processing.
+            </p>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
